@@ -47,7 +47,7 @@ export default function Navbar() {
         </nav>
 
         
-          href={MAIN_SITE_URL}
+         <a href={MAIN_SITE_URL}
           className="flex items-center gap-2 bg-[#7B1E1E] text-white text-sm font-semibold rounded-full px-5 py-2.5 hover:bg-[#611717] transition-colors"
         >
           <LayoutGrid className="w-4 h-4" />
