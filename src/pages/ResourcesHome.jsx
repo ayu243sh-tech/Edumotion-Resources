@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ListChecks, FileText, Image as ImageIcon } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
+import ClassFilterTiles from "@/components/ClassFilterTiles";
+import SubjectFilterTiles from "@/components/SubjectFilterTiles";
 
 export default function ResourcesHome() {
   const sections = [
@@ -30,7 +32,17 @@ export default function ResourcesHome() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 pb-16">
-        <SectionHeader number="01" eyebrow="GET STARTED" title="Pick a study tool." />
+        <SectionHeader number="01" eyebrow="BROWSE BY CLASS" title="Which class are you in?" />
+        <ClassFilterTiles />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 pb-16">
+        <SectionHeader number="02" eyebrow="SUBJECTS" title="Pick a subject." />
+        <SubjectFilterTiles />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 pb-16">
+        <SectionHeader number="03" eyebrow="GET STARTED" title="Pick a study tool." />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {sections.map(({ to, icon: Icon, label, desc, bg, accent }) => (
             <Link
