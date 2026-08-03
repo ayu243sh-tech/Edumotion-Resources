@@ -40,11 +40,10 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
-          {navLink("/", "Home")}
-          {navLink("/mcqs", "MCQs")}
-          {navLink("/papers", "Papers")}
-          {navLink("/mind-maps", "Mind Maps")}
-        </nav>
+  {navLink("/", "Home")}
+  {navLink("/papers", "Papers")}
+  {navLink("/premium-books", "Premium Books")}
+</nav>
 
         
          <a href={MAIN_SITE_URL}
