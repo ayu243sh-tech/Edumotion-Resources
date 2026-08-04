@@ -9,11 +9,12 @@ export default function DocReader() {
   const [searchParams] = useSearchParams();
   const source = searchParams.get("source") || "premium-books";
   const backLink = searchParams.get("back") || "/";
-
   const [doc, setDoc] = useState(null);
 
   useEffect(() => {
-    api.get(`/resources/${source}/${docId}`).then((r) => setDoc(r.data));
+    api.get(`/resources/${source}/${docId}`)
+      .then((r) => setDoc(r.data))
+      .catch(() => setDoc(null));
   }, [source, docId]);
 
   if (!doc) return null;
@@ -25,14 +26,12 @@ export default function DocReader() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
       <Link to={backLink} className="text-sm text-[#78716C] hover:text-[#7B1E1E]">← Back</Link>
-
       <div className="mt-4 mb-4">
         <div className="text-xs uppercase tracking-[0.15em] font-mono-em text-[#78716C]">
           {doc.subject && `Class ${doc.class_level} · ${doc.subject}`}
         </div>
         <h1 className="font-display text-2xl font-bold mt-1">{doc.title}</h1>
       </div>
-
       <div className="flex items-center justify-between bg-white rounded-[20px] border border-[#E7E5E4] p-4 mb-4">
         <span className="text-sm text-[#78716C]">
           {doc.year ? `Year: ${doc.year}` : doc.author || ""}
@@ -54,7 +53,6 @@ export default function DocReader() {
           </button>
         </div>
       </div>
-
       <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-4">
         <PdfFlipBook pdfUrl={doc.pdf_url} />
       </div>
