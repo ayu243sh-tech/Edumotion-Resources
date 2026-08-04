@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+ import { useEffect, useRef, useState } from "react";
 import HTMLFlipBook from "react-pageflip";
-import * as pdfjsLib from "pdfjs-dist";
+import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 export default function PdfFlipBook({ pdfUrl }) {
   const [pages, setPages] = useState([]);
@@ -86,20 +86,14 @@ export default function PdfFlipBook({ pdfUrl }) {
       </HTMLFlipBook>
 
       <div className="flex items-center gap-4 mt-4">
-        <button
-          onClick={() => bookRef.current.pageFlip().flipPrev()}
-          className="text-sm font-semibold text-[#7B1E1E]"
-        >
+        <button onClick={() => bookRef.current.pageFlip().flipPrev()} className="text-sm font-semibold text-[#7B1E1E]">
           ← Prev
         </button>
         <span className="text-xs font-mono-em text-[#78716C]">{pages.length} pages</span>
-        <button
-          onClick={() => bookRef.current.pageFlip().flipNext()}
-          className="text-sm font-semibold text-[#7B1E1E]"
-        >
+        <button onClick={() => bookRef.current.pageFlip().flipNext()} className="text-sm font-semibold text-[#7B1E1E]">
           Next →
         </button>
       </div>
     </div>
   );
-}v
+}
