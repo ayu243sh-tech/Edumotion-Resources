@@ -24,7 +24,7 @@ export default function DocReader() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8">
+    <div className="max-w-6xl mx-auto px-6 py-8">
       <Link to={backLink} className="text-sm text-[#78716C] hover:text-[#7B1E1E]">← Back</Link>
       <div className="mt-4 mb-4">
         <div className="text-xs uppercase tracking-[0.15em] font-mono-em text-[#78716C]">
