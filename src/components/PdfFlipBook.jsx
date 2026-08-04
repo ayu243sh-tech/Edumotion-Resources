@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import HTMLFlipBook from "react-pageflip";
 import * as pdfjsLib from "pdfjs-dist";
-import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
 
 export default function PdfFlipBook({ pdfUrl }) {
   const [pages, setPages] = useState([]);
@@ -44,7 +43,9 @@ export default function PdfFlipBook({ pdfUrl }) {
     }
 
     loadPdf();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [pdfUrl]);
 
   if (loading) {
@@ -101,4 +102,4 @@ export default function PdfFlipBook({ pdfUrl }) {
       </div>
     </div>
   );
-}
+}v
