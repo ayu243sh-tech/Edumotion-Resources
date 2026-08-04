@@ -86,17 +86,18 @@ export default function PdfFlipBook({ pdfUrl }) {
 
       <div style={{ transform: `scale(${zoom})`, transition: "transform 0.2s", transformOrigin: "top center" }}>
         <HTMLFlipBook
-          width={480}
-          height={640}
-          size="stretch"
-          minWidth={280}
-          maxWidth={700}
-          minHeight={400}
-          maxHeight={900}
-          showCover={false}
-          ref={bookRef}
-          className="mx-auto"
-        >
+  width={400}
+  height={560}
+  size="stretch"
+  minWidth={315}
+  maxWidth={1000}
+  minHeight={420}
+  maxHeight={1350}
+  showCover={false}
+  usePortrait={false}
+  ref={bookRef}
+  className="mx-auto"
+>
           {pages.map((src, i) => (
             <div key={i} className="bg-white flex items-center justify-center border border-[#E7E5E4]">
               <MagnifiedImage src={src} pageIndex={i} lensOn={lensOn} />
