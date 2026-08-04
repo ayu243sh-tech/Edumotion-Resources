@@ -7,7 +7,9 @@
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.22.0",
     "lucide-react": "^0.383.0",
-    "@craco/craco": "^7.1.0"
+    "@craco/craco": "^7.1.0",
+    "pdfjs-dist": "^4.0.0",
+    "react-pageflip": "^2.0.3"
   },
   "scripts": {
     "start": "craco start",
