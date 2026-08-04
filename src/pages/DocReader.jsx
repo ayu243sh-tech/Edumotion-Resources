@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import { ExternalLink } from "lucide-react";
+import PdfFlipBook from "@/components/PdfFlipBook";
 
-// `source` decides which backend collection to fetch from: "premium-books" | "sample-papers" | "pyqs"
 export default function DocReader() {
   const { docId } = useParams();
   const [searchParams] = useSearchParams();
@@ -19,8 +19,7 @@ export default function DocReader() {
   if (!doc) return null;
 
   const openExternally = (url) => {
-    const viewUrl = url.replace("/preview", "/view");
-    window.open(viewUrl, "_blank", "noopener");
+    window.open(url, "_blank", "noopener");
   };
 
   return (
@@ -56,12 +55,8 @@ export default function DocReader() {
         </div>
       </div>
 
-      <div className="bg-white rounded-[20px] border border-[#E7E5E4] overflow-hidden">
-        <iframe
-          src={doc.pdf_url}
-          title={doc.title}
-          className="w-full aspect-[3/4] md:aspect-[4/3]"
-        />
+      <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-4">
+        <PdfFlipBook pdfUrl={doc.pdf_url} />
       </div>
     </div>
   );
