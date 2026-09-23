@@ -51,7 +51,7 @@ export default function Navbar() {
 
         {/* Desktop "Back to EduMotion" */}
         
-          href={MAIN_SITE_URL}
+          <a href={MAIN_SITE_URL}
           className="hidden md:flex items-center gap-2 bg-[#7B1E1E] text-white text-sm font-semibold rounded-full px-5 py-2.5 hover:bg-[#611717] transition-colors"
         >
           <LayoutGrid className="w-4 h-4" />
@@ -74,7 +74,7 @@ export default function Navbar() {
           {navLink("/papers", "Papers", () => setMenuOpen(false))}
           {navLink("/premium-books", "Premium Books", () => setMenuOpen(false))}
           
-            href={MAIN_SITE_URL}
+          <a href={MAIN_SITE_URL}
             className="flex items-center justify-center gap-2 bg-[#7B1E1E] text-white text-sm font-semibold rounded-full px-5 py-3 mt-2"
           >
             <LayoutGrid className="w-4 h-4" />
