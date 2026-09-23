@@ -53,8 +53,8 @@ export default function DocReader() {
           </button>
         </div>
       </div>
-      <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-4">
-        <PdfFlipBook pdfUrl={doc.pdf_url} />
+      <div className="bg-white rounded-[20px] border border-[#E7E5E4] p-2 sm:p-4">
+  <PdfFlipBook pdfUrl={doc.pdf_url} />
       </div>
     </div>
   );
