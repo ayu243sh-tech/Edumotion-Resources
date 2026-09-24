@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import LoginGate from "@/components/LoginGate";
 import ClassPicker from "@/pages/ClassPicker";
 import SubjectPicker from "@/pages/SubjectPicker";
 import ChapterList from "@/pages/ChapterList";
@@ -10,6 +11,7 @@ import DocReader from "@/pages/DocReader";
 
 export default function App() {
   return (
+    <loginGate>
     <BrowserRouter>
       <div className="min-h-screen bg-[#FAF9F6]">
         <Navbar />
@@ -24,5 +26,6 @@ export default function App() {
         </Routes>
       </div>
     </BrowserRouter>
+  </loginGate>
   );
 }
