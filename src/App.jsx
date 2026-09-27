@@ -11,21 +11,21 @@ import DocReader from "@/pages/DocReader";
 
 export default function App() {
   return (
-    <loginGate>
-    <BrowserRouter>
-      <div className="min-h-screen bg-[#FAF9F6]">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<ClassPicker />} />
-          <Route path="/subjects/:classLevel" element={<SubjectPicker />} />
-          <Route path="/chapters/:classLevel/:subject" element={<ChapterList />} />
-          <Route path="/chapter/:chapterId" element={<ChapterDetail />} />
-          <Route path="/papers" element={<Papers />} />
-          <Route path="/premium-books" element={<PremiumBooks />} />
-          <Route path="/doc/:docId" element={<DocReader />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
-  </loginGate>
+    <LoginGate>
+      <BrowserRouter>
+        <div className="min-h-screen bg-[#FAF9F6]">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<ClassPicker />} />
+            <Route path="/subjects/:classLevel" element={<SubjectPicker />} />
+            <Route path="/chapters/:classLevel/:subject" element={<ChapterList />} />
+            <Route path="/chapter/:chapterId" element={<ChapterDetail />} />
+            <Route path="/papers" element={<Papers />} />
+            <Route path="/premium-books" element={<PremiumBooks />} />
+            <Route path="/doc/:docId" element={<DocReader />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </LoginGate>
   );
 }
