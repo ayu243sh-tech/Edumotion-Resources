@@ -2,12 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_AUTH_DOMAIN",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID",
+  apiKey: "AIzaSyBlQvMuG3y0OaezDNubul_1nZ1HqmgdToE",
+  authDomain: "edumotion-xi-d1728.firebaseapp.com",
+  projectId: "edumotion-xi-d1728",
+  storageBucket: "edumotion-xi-d1728.firebasestorage.app",
+  messagingSenderId: "1092578556361",
+  appId: "1:1092578556361:web:01ac74495513af30001018",
 };
 
 const app = initializeApp(firebaseConfig);
