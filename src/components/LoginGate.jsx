@@ -1,47 +1,60 @@
 import { useEffect, useState } from "react";
-import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
-import { Lock } from "lucide-react";
-import { getAuthToken, setAuthToken } from "@/lib/auth";
+import {
+  onAuthStateChanged,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+} from "firebase/auth";
+import { Lock, CheckCircle2 } from "lucide-react";
+import { auth } from "@/lib/firebase";
 
-const API_BASE = process.env.REACT_APP_API_BASE_URL || "https://edumotion-xi.onrender.com/api";
-const GOOGLE_CLIENT_ID = process.env.REACT_APP_GOOGLE_CLIENT_ID;
-
-function LoginGateInner({ children }) {
-  const [checking, setChecking] = useState(true);
-  const [granted, setGranted] = useState(false);
+function AuthForm() {
+  const [mode, setMode] = useState("login"); // "login" | "signup" | "reset"
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [resetSent, setResetSent] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const token = getAuthToken();
-    if (!token) { setChecking(false); return; }
-    fetch(`${API_BASE}/resources-auth/check?token=${token}`)
-      .then((r) => r.json())
-      .then((data) => setGranted(data.valid))
-      .finally(() => setChecking(false));
-  }, []);
-
-  const onSuccess = async (credentialResponse) => {
-    setError("");
-    try {
-      const res = await fetch(`${API_BASE}/resources-auth/google-login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ credential: credentialResponse.credential }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.detail || "Login failed");
-      }
-      const data = await res.json();
-      setAuthToken(data.token);
-      setGranted(true);
-    } catch (e) {
-      setError(e.message || "This account is not approved for access.");
+  const friendlyError = (code) => {
+    switch (code) {
+      case "auth/email-already-in-use": return "That email is already registered — try logging in instead.";
+      case "auth/invalid-email": return "That doesn't look like a valid email.";
+      case "auth/weak-password": return "Password should be at least 6 characters.";
+      case "auth/wrong-password":
+      case "auth/invalid-credential": return "Incorrect email or password.";
+      case "auth/user-not-found": return "No account found with that email.";
+      case "auth/too-many-requests": return "Too many attempts — please wait a bit and try again.";
+      default: return "Something went wrong — please try again.";
     }
   };
 
-  if (checking) return null;
-  if (granted) return children;
+  const submit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      if (mode === "signup") {
+        await createUserWithEmailAndPassword(auth, email, password);
+      } else if (mode === "login") {
+        await signInWithEmailAndPassword(auth, email, password);
+      } else if (mode === "reset") {
+        await sendPasswordResetEmail(auth, email);
+        setResetSent(true);
+      }
+    } catch (err) {
+      setError(friendlyError(err.code));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const switchMode = (next) => {
+    setMode(next);
+    setError("");
+    setResetSent(false);
+    setPassword("");
+  };
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-6">
@@ -50,14 +63,96 @@ function LoginGateInner({ children }) {
           <Lock className="w-5 h-5 text-[#F5B400]" />
         </div>
         <h1 className="font-display text-2xl font-bold mb-2">EduMotion Resources</h1>
-        <p className="text-sm text-[#78716C] mb-6">Sign in with an approved Google account to continue.</p>
+        <p className="text-sm text-[#78716C] mb-6">
+          {mode === "login" && "Log in to continue."}
+          {mode === "signup" && "Create an account to get started."}
+          {mode === "reset" && "We'll email you a link to reset your password."}
+        </p>
 
-        <div className="flex justify-center">
-          <GoogleLogin
-            onSuccess={onSuccess}
-            onError={() => setError("Google sign-in failed — try again.")}
-          />
-        </div>
+        {mode !== "reset" && (
+          <div className="flex gap-2 mb-6">
+            <button
+              onClick={() => switchMode("login")}
+              className={`flex-1 text-sm font-semibold rounded-full px-4 py-2 ${mode === "login" ? "bg-[#7B1E1E] text-white" : "bg-[#FAF9F6] border border-[#E7E5E4]"}`}
+            >
+              Log In
+            </button>
+            <button
+              onClick={() => switchMode("signup")}
+              className={`flex-1 text-sm font-semibold rounded-full px-4 py-2 ${mode === "signup" ? "bg-[#7B1E1E] text-white" : "bg-[#FAF9F6] border border-[#E7E5E4]"}`}
+            >
+              Sign Up
+            </button>
+          </div>
+        )}
+
+        {resetSent ? (
+          <div className="space-y-4">
+            <div className="flex items-center justify-center gap-2 text-[#0F766E] font-semibold text-sm">
+              <CheckCircle2 className="w-5 h-5" /> Reset link sent!
+            </div>
+            <p className="text-xs text-[#78716C]">Check your inbox at {email} for the reset link.</p>
+            <button
+              onClick={() => switchMode("login")}
+              className="text-sm font-semibold text-[#7B1E1E]"
+            >
+              ← Back to login
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-3 text-left">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email"
+              className="w-full border border-[#E7E5E4] rounded-full px-5 py-3 text-sm outline-none focus:border-[#7B1E1E]"
+              required
+            />
+            {mode !== "reset" && (
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
+                className="w-full border border-[#E7E5E4] rounded-full px-5 py-3 text-sm outline-none focus:border-[#7B1E1E]"
+                required
+              />
+            )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-[#7B1E1E] hover:bg-[#611717] text-white text-sm font-semibold rounded-full px-5 py-3 transition-colors"
+            >
+              {loading
+                ? "Please wait..."
+                : mode === "login"
+                ? "Log In"
+                : mode === "signup"
+                ? "Create Account"
+                : "Send Reset Link"}
+            </button>
+
+            {mode === "login" && (
+              <button
+                type="button"
+                onClick={() => switchMode("reset")}
+                className="w-full text-xs text-[#78716C] hover:text-[#7B1E1E] pt-1"
+              >
+                Forgot password?
+              </button>
+            )}
+            {mode === "reset" && (
+              <button
+                type="button"
+                onClick={() => switchMode("login")}
+                className="w-full text-xs text-[#78716C] hover:text-[#7B1E1E] pt-1"
+              >
+                ← Back to login
+              </button>
+            )}
+          </form>
+        )}
 
         {error && <div className="text-sm text-[#B91C1C] mt-4">{error}</div>}
       </div>
@@ -66,9 +161,15 @@ function LoginGateInner({ children }) {
 }
 
 export default function LoginGate({ children }) {
-  return (
-    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <LoginGateInner>{children}</LoginGateInner>
-    </GoogleOAuthProvider>
-  );
+  const [user, setUser] = useState(undefined);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (u) => setUser(u));
+    return unsub;
+  }, []);
+
+  if (user === undefined) return null;
+  if (!user) return <AuthForm />;
+
+  return children;
 }
