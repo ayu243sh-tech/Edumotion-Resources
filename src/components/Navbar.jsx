@@ -47,6 +47,7 @@ export default function Navbar() {
           {navLink("/", "Home")}
           {navLink("/papers", "Papers")}
           {navLink("/premium-books", "Premium Books")}
+          {navLink("/sample-papers", "Sample Papers")}
         </nav>
 
         {/* Desktop "Back to EduMotion" */}
@@ -73,6 +74,7 @@ export default function Navbar() {
           {navLink("/", "Home", () => setMenuOpen(false))}
           {navLink("/papers", "Papers", () => setMenuOpen(false))}
           {navLink("/premium-books", "Premium Books", () => setMenuOpen(false))}
+          {navLink("/sample-papers", "Sample Papers")}
           
           <a href={MAIN_SITE_URL}
             className="flex items-center justify-center gap-2 bg-[#7B1E1E] text-white text-sm font-semibold rounded-full px-5 py-3 mt-2"
