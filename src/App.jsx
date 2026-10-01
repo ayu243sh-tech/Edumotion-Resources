@@ -8,6 +8,9 @@ import ChapterDetail from "@/pages/ChapterDetail";
 import Papers from "@/pages/Papers";
 import PremiumBooks from "@/pages/PremiumBooks";
 import DocReader from "@/pages/DocReader";
+import SamplePapersHome from "@/pages/SamplePapersHome";
+import SamplePapersSubjects from "@/pages/SamplePapersSubjects";
+import SamplePapersList from "@/pages/SamplePapersList";
 
 export default function App() {
   return (
@@ -23,6 +26,9 @@ export default function App() {
             <Route path="/papers" element={<Papers />} />
             <Route path="/premium-books" element={<PremiumBooks />} />
             <Route path="/doc/:docId" element={<DocReader />} />
+            <Route path="/sample-papers" element={<SamplePapersHome />} />
+            <Route path="/sample-papers/:classLevel" element={<SamplePapersSubjects />} />
+            <Route path="/sample-papers/:classLevel/:subject" element={<SamplePapersList />} />
           </Routes>
         </div>
       </BrowserRouter>
