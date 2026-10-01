@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LayoutGrid, Sparkles, Menu, X } from "lucide-react";
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { LogOut } from "lucide-react"; // add to existing lucide import
 
 const MAIN_SITE_URL = process.env.REACT_APP_MAIN_SITE_URL || "https://edumotion-xi-9dcb.vercel.app";
 
@@ -66,6 +69,13 @@ export default function Navbar() {
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
+        <button
+          onClick={() => signOut(auth)}
+          className="hidden md:flex items-center gap-2 text-sm font-medium text-[#78716C] hover:text-[#7B1E1E]"
+        >
+          <LogOut className="w-4 h-4" />
+         Log out
+      </button>
       </div>
 
       {/* Mobile dropdown menu */}
