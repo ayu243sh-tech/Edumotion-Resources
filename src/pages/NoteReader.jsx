@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Clock, List } from "lucide-react";
 import { api } from "@/lib/api";
-import NoteBlock from "@/components/notes/NoteBlocks";
-import MyNotes from "@/components/notes/MyNotes";
+import NoteBlock from "@/components/NoteBlocks";
+import MyNotes from "@/components/MyNotes";
 
 export default function NoteReader() {
   const { chapterId } = useParams();
