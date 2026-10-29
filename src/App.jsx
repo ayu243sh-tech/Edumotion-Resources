@@ -11,6 +11,7 @@ import DocReader from "@/pages/DocReader";
 import SamplePapersHome from "@/pages/SamplePapersHome";
 import SamplePapersSubjects from "@/pages/SamplePapersSubjects";
 import SamplePapersList from "@/pages/SamplePapersList";
+import NoteReader from "@/pages/NoteReader";
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/sample-papers" element={<SamplePapersHome />} />
             <Route path="/sample-papers/:classLevel" element={<SamplePapersSubjects />} />
             <Route path="/sample-papers/:classLevel/:subject" element={<SamplePapersList />} />
+            <Route path="/notes/:chapterId" element={<NoteReader />} />
           </Routes>
         </div>
       </BrowserRouter>
