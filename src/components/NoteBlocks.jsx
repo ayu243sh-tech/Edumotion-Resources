@@ -400,6 +400,110 @@ function FormulaBlock({ b }) {
   );
 }
 
+
+const GRAPH_COLORS = ["#7B1E1E", "#0F766E", "#B45309", "#3730A3"];
+
+function GraphBlock({ b }) {
+  const W = 640, H = 400;
+  const M = { l: 58, r: 30, t: 22, b: 56 };
+  const xMin = b.x_min ?? 0, xMax = b.x_max;
+  const yMin = b.y_min ?? 0, yMax = b.y_max;
+  const xStep = b.x_step || (xMax - xMin) / 5;
+  const yStep = b.y_step || (yMax - yMin) / 5;
+  const sx = (x) => M.l + ((x - xMin) / (xMax - xMin)) * (W - M.l - M.r);
+  const sy = (y) => H - M.b - ((y - yMin) / (yMax - yMin)) * (H - M.t - M.b);
+  const ticks = (min, max, step) => {
+    const out = [];
+    for (let v = min; v <= max + 1e-9; v += step) out.push(Math.round(v * 100) / 100);
+    return out;
+  };
+  const lines = b.lines || [];
+  const markers = b.markers || [];
+  const colorOf = (l, i) => l.color || (l.dashed ? "#78716C" : GRAPH_COLORS[i % GRAPH_COLORS.length]);
+  const zeroY = yMin < 0 ? sy(0) : null;
+
+  return (
+    <figure className="my-8">
+      {b.title && <div className="font-display font-semibold mb-2">{b.title}</div>}
+      <div className="rounded-[20px] border border-[#E7E5E4] bg-white p-3 sm:p-4 bento-shadow">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={b.title || "Graph"}>
+          {ticks(yMin, yMax, yStep).map((v) => (
+            <g key={`y${v}`}>
+              <line x1={M.l} x2={W - M.r} y1={sy(v)} y2={sy(v)} stroke="#F0EEEC" />
+              <text x={M.l - 8} y={sy(v) + 4} textAnchor="end" fontSize="11" fill="#78716C">{v}</text>
+            </g>
+          ))}
+          {ticks(xMin, xMax, xStep).map((v) => (
+            <g key={`x${v}`}>
+              <line x1={sx(v)} x2={sx(v)} y1={M.t} y2={H - M.b} stroke="#F0EEEC" />
+              <text x={sx(v)} y={H - M.b + 18} textAnchor="middle" fontSize="11" fill="#78716C">{v}</text>
+            </g>
+          ))}
+          {zeroY !== null && <line x1={M.l} x2={W - M.r} y1={zeroY} y2={zeroY} stroke="#292524" strokeWidth="1.5" />}
+          <line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} stroke="#292524" strokeWidth="1.5" />
+          <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#292524" strokeWidth="1.5" />
+          <text x={(M.l + W - M.r) / 2} y={H - 10} textAnchor="middle" fontSize="12" fontWeight="600" fill="#292524">{b.x_label}</text>
+          <text transform={`translate(16 ${(M.t + H - M.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize="12" fontWeight="600" fill="#292524">{b.y_label}</text>
+
+          {lines.map((l, i) => (
+            <polyline
+              key={i}
+              fill="none"
+              stroke={colorOf(l, i)}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={l.dashed ? "7 5" : undefined}
+              points={l.points.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}
+            />
+          ))}
+
+          {markers.map((m, i) => {
+            const right = sx(m.x) > W * 0.7;
+            return (
+              <g key={i}>
+                {m.guide && (
+                  <>
+                    <line x1={sx(m.x)} x2={sx(m.x)} y1={sy(m.y)} y2={H - M.b} stroke="#78716C" strokeDasharray="3 4" />
+                    <line x1={M.l} x2={sx(m.x)} y1={sy(m.y)} y2={sy(m.y)} stroke="#78716C" strokeDasharray="3 4" />
+                  </>
+                )}
+                <circle cx={sx(m.x)} cy={sy(m.y)} r="5.5" fill="#F5B400" stroke="#292524" strokeWidth="1.5" />
+                {m.label && (
+                  <text
+                    x={sx(m.x) + (right ? -10 : 10)}
+                    y={sy(m.y) - 9}
+                    textAnchor={right ? "end" : "start"}
+                    fontSize="12"
+                    fontWeight="600"
+                    fill="#292524"
+                    stroke="#FFFFFF"
+                    strokeWidth="4"
+                    paintOrder="stroke"
+                  >
+                    {m.label}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+
+        <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-2 px-1 text-xs text-[#57534E]">
+          {lines.map((l, i) => (
+            <span key={i} className="inline-flex items-center gap-2">
+              <svg width="22" height="8" aria-hidden="true">
+                <line x1="0" y1="4" x2="22" y2="4" stroke={colorOf(l, i)} strokeWidth="3" strokeDasharray={l.dashed ? "5 3" : undefined} />
+              </svg>
+              {l.label}
+            </span>
+          ))}
+        </div>
+      </div>
+      {b.caption && <figcaption className="text-xs text-[#78716C] mt-2 px-1"><Inline text={b.caption} /></figcaption>}
+    </figure>
+  );
+}
 // One component that draws any block, based on its "type"
 export default function NoteBlock({ b, id }) {
   switch (b.type) {
@@ -423,6 +527,7 @@ export default function NoteBlock({ b, id }) {
     case "timeline": return <TimelineBlock b={b} />;
     case "compare": return <CompareBlock b={b} />;
     case "formula": return <FormulaBlock b={b} />;
+    case "graph": return <GraphBlock b={b} />;
     default: return null;
   }
 }
